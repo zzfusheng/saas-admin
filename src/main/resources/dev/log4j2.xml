@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="info">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n" />
+        </Console>
+
+        <RollingFile name="info" fileName="logs/info.log" filePattern="logs/info.log.%d{yyyy-MM-dd}.log">
+            <PatternLayout>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %X{logger_id} %5p %t %c{1}:%L - %m%n</pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true" />
+            </Policies>
+        </RollingFile>
+
+        <RollingFile name="error" fileName="logs/error.log" filePattern="logs/error.log.%d{yyyy-MM-dd}.log">
+            <PatternLayout>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %X{logger_id} %5p %t %c{1}:%L - %m%n</pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true" />
+            </Policies>
+        </RollingFile>
+
+        <RollingFile name="warn" fileName="logs/warn.log" filePattern="logs/warn.log.%d{yyyy-MM-dd}.log">
+            <PatternLayout>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %X{logger_id} %5p %t %c{1}:%L - %m%n</pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1"
+                                           modulate="true" />
+            </Policies>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <logger name="org.springframework" level="warn" />
+        <logger name="org.apache.kafka" level="info" />
+        <logger name="com.huatu.kafka.consumer" level="warn" />
+        <logger name="org.apache.zookeeper" level="warn" />
+        <logger name="com.alibaba.dubbo" level="warn"/>
+        <logger name="springfox.documentation" level="warn" />
+        <logger name="org.hibernate.validator" level="warn" />
+        <!--<logger name="org.mybatis.spring" level="warn" />-->
+
+        <root level="debug" additivity="false" includeLocation="true">
+            <AppenderRef ref="error" level="error" />
+            <AppenderRef ref="warn" level="warn" />
+            <AppenderRef ref="info" level="debug" />
+            <AppenderRef ref="console" level="debug" />
+        </root>
+    </Loggers>
+</configuration>
